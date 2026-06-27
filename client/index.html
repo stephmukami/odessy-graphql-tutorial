@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airlock — Intergalactic Listings</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <h1>🚀 Airlock</h1>
+        <p class="tagline">Intergalactic vacation rentals</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── Featured Listings ─────────────────────────── -->
+      <section id="featured-section">
+        <div class="section-header">
+          <h2>Listings</h2>
+          <div class="header-actions">
+            <button id="refresh-btn">Refresh</button>
+            <button id="load-more-btn">Load 10 more</button>
+          </div>
+        </div>
+        <div id="listings-grid" class="listings-grid">
+          <p class="placeholder">Loading listings…</p>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <!-- ── Lookup a Listing ───────────────────────── -->
+        <section id="lookup-section">
+          <h2>Find a Listing</h2>
+          <form id="lookup-form">
+            <label for="lookup-id">Listing ID</label>
+            <input id="lookup-id" type="text" placeholder="e.g. listing-1" required />
+            <button type="submit">Search</button>
+          </form>
+          <div id="lookup-result"></div>
+        </section>
+
+        <!-- ── Create a Listing ──────────────────────── -->
+        <section id="create-section">
+          <h2>Create a Listing</h2>
+          <form id="create-form">
+            <label for="c-title">Title</label>
+            <input id="c-title" type="text" placeholder="Cozy moon crater studio" required />
+
+            <label for="c-description">Description</label>
+            <textarea id="c-description" rows="3" placeholder="Describe the space…" required></textarea>
+
+            <div class="form-row">
+              <div>
+                <label for="c-beds">Beds</label>
+                <input id="c-beds" type="number" min="1" value="1" required />
+              </div>
+              <div>
+                <label for="c-cost">Cost / night ($)</label>
+                <input id="c-cost" type="number" min="0" step="0.01" value="120" required />
+              </div>
+            </div>
+
+            <label for="c-amenity-ids">Amenity IDs <span class="hint">(comma-separated)</span></label>
+            <input id="c-amenity-ids" type="text" placeholder="am-1, am-2" />
+
+            <label class="checkbox-label">
+              <input id="c-closed" type="checkbox" />
+              Closed for bookings
+            </label>
+
+            <button type="submit">Create Listing</button>
+          </form>
+          <div id="create-result"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
